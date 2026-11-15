@@ -11,6 +11,7 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/compare")({
+  staticData: { sitemap: true },
   validateSearch: searchSchema,
   head: () => ({
     meta: [

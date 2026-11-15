@@ -5,6 +5,7 @@ import { fetchBrandProfile } from "@/lib/brand.functions";
 import { ArrowRight, Globe, MapPin, Calendar, User, Building2, Star, AlertCircle } from "lucide-react";
 
 export const Route = createFileRoute("/brand/$name")({
+  staticData: { sitemap: true },
   component: BrandProfilePage,
   head: ({ params }) => {
     const name = decodeURIComponent(params.name);

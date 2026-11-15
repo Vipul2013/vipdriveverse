@@ -24,6 +24,7 @@ import {
 import { listDreamGarage, removeFromDreamGarage, type DreamCar } from "@/lib/dream-garage.functions";
 
 export const Route = createFileRoute("/dream-garage")({
+  staticData: { sitemap: false },
   component: DreamGaragePage,
   head: () => ({
     meta: [

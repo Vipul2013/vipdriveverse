@@ -5,6 +5,7 @@ import { TOP_BRANDS } from "@/lib/brands-data";
 import { AiAssistant } from "@/components/AiAssistant";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: Home,
 });
 

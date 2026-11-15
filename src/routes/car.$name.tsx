@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 export const Route = createFileRoute("/car/$name")({
+  staticData: { sitemap: false },
   validateSearch: z.object({ fuel: z.string().optional() }),
   component: CarPage,
 });

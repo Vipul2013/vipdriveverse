@@ -16,6 +16,7 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DreamGarageRouteImport } from './routes/dream-garage'
 import { Route as FinderRouteImport } from './routes/finder'
 import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BrandNameRouteImport } from './routes/brand.$name'
 import { Route as CarNameRouteImport } from './routes/car.$name'
 
@@ -54,6 +55,11 @@ const RankingsRoute = RankingsRouteImport.update({
   path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandNameRoute = BrandNameRouteImport.update({
   id: '/brand/$name',
   path: '/brand/$name',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/dream-garage': typeof DreamGarageRoute
   '/finder': typeof FinderRoute
   '/rankings': typeof RankingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/brand/$name': typeof BrandNameRoute
   '/car/$name': typeof CarNameRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/dream-garage': typeof DreamGarageRoute
   '/finder': typeof FinderRoute
   '/rankings': typeof RankingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/brand/$name': typeof BrandNameRoute
   '/car/$name': typeof CarNameRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/dream-garage': typeof DreamGarageRoute
   '/finder': typeof FinderRoute
   '/rankings': typeof RankingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/brand/$name': typeof BrandNameRoute
   '/car/$name': typeof CarNameRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/dream-garage'
     | '/finder'
     | '/rankings'
+    | '/sitemap.xml'
     | '/brand/$name'
     | '/car/$name'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/dream-garage'
     | '/finder'
     | '/rankings'
+    | '/sitemap.xml'
     | '/brand/$name'
     | '/car/$name'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/dream-garage'
     | '/finder'
     | '/rankings'
+    | '/sitemap.xml'
     | '/brand/$name'
     | '/car/$name'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   DreamGarageRoute: typeof DreamGarageRoute
   FinderRoute: typeof FinderRoute
   RankingsRoute: typeof RankingsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BrandNameRoute: typeof BrandNameRoute
   CarNameRoute: typeof CarNameRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brand/$name': {
       id: '/brand/$name'
       path: '/brand/$name'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   DreamGarageRoute: DreamGarageRoute,
   FinderRoute: FinderRoute,
   RankingsRoute: RankingsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BrandNameRoute: BrandNameRoute,
   CarNameRoute: CarNameRoute,
 }

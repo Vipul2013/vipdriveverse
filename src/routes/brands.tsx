@@ -3,6 +3,7 @@ import { BRANDS_BY_COUNTRY } from "@/lib/brands-data";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/brands")({
+  staticData: { sitemap: true },
   component: BrandsPage,
   head: () => ({
     meta: [

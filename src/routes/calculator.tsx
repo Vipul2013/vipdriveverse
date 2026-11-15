@@ -40,6 +40,7 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/calculator")({
+  staticData: { sitemap: true },
   validateSearch: searchSchema,
   head: () => ({
     meta: [

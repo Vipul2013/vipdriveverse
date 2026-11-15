@@ -24,6 +24,7 @@ import {
 import { fetchCarImages } from "@/lib/car-images.functions";
 
 export const Route = createFileRoute("/finder")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Smart Car Finder — Find Your Perfect Car | VIP DriveVerse" },
