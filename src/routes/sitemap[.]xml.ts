@@ -1,4 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router'
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { BRANDS_BY_COUNTRY } from "@/lib/brands-data";
@@ -20,7 +19,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const name of brandNames) {
             const location = router.buildLocation({
               to: "/brand/$name",
-              params: { name: encodeURIComponent(name) },
+              params: { name },
             });
             const path = sitemapPathForLocation(router, location, "/brand/$name");
             if (path !== undefined) entries.push({ path });
