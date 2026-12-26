@@ -1,4 +1,5 @@
 import type { AnyRoute, AnyRouter, ParsedLocation } from "@tanstack/react-router";
+import { carId } from "./car-id";
 
 declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
@@ -14,6 +15,57 @@ type RouteMatch =
 
 export interface SitemapEntry {
   path: string;
+}
+
+export interface VehicleSitemapRecord {
+  carId: string;
+  carName: string;
+}
+
+export interface VehicleSitemapIdentity extends VehicleSitemapRecord {
+  param: string;
+}
+
+export function vehicleSitemapParam(stableId: string, name: string): string | undefined {
+  const normalizedId = stableId.trim();
+  const normalizedName = name.trim();
+  if (!normalizedName || carId(normalizedName) !== normalizedId) return undefined;
+
+  const param = normalizedId.replace(/-/g, "").toUpperCase();
+  return /^[A-Z0-9]+$/.test(param) ? param : undefined;
+}
+
+export function uniqueVehicleSitemapIdentities(
+  records: readonly VehicleSitemapRecord[],
+): VehicleSitemapIdentity[] {
+  const byId = new Map<string, VehicleSitemapIdentity>();
+  const ambiguousIds = new Set<string>();
+
+  for (const record of records) {
+    const stableId = record.carId.trim();
+    const name = record.carName.trim();
+    const param = vehicleSitemapParam(stableId, name);
+    if (!param || ambiguousIds.has(stableId)) continue;
+
+    const existing = byId.get(stableId);
+    if (existing && existing.carName !== name) {
+      ambiguousIds.add(stableId);
+      continue;
+    }
+    if (!existing) byId.set(stableId, { carId: stableId, carName: name, param });
+  }
+
+  const idsByParam = new Map<string, Set<string>>();
+  for (const identity of byId.values()) {
+    if (ambiguousIds.has(identity.carId)) continue;
+    const ids = idsByParam.get(identity.param) ?? new Set<string>();
+    ids.add(identity.carId);
+    idsByParam.set(identity.param, ids);
+  }
+
+  return [...byId.values()]
+    .filter((identity) => !ambiguousIds.has(identity.carId) && idsByParam.get(identity.param)?.size === 1)
+    .sort((a, b) => a.carId.localeCompare(b.carId));
 }
 
 export function isSitemapRouteIncluded(route: AnyRoute | undefined): boolean {
